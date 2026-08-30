@@ -33,30 +33,56 @@ Actual Ham           966               0
 Actual Spam           30              119
 ```
 
-# 1. Clone the repository
-git clone [https://github.com/hemanth678901-stack/](https://github.com/hemanth678901-stack/)<repo-name>.git
-cd <repo-name>
+## 🚀 Setup & Installation
 
-# 2. Create and activate a virtual environment
+### 1. Clone the repository
+```bash
+git clone "https://github.com/hemanth678901-stack/SMS-Spam-Classifier"
+```
+
+### 2. Create and activate a virtual environment
+```bash
 python -m venv .venv
+```
 
-# On Windows (PowerShell):
+### On Windows (PowerShell):
+```bash
 .venv\Scripts\Activate.ps1
+```
 
-# On Linux/macOS:
+### On Linux/macOS:
+```bash
 source .venv/bin/activate
+```
 
-# 3. Install dependencies
+### 3. Install dependencies
+```bash
 pip install -r requirements.txt
+```
 
-# 4. Train and serialize the model
+### 4. Train and serialize the model
+```bash
 python -m src.model
+```
 
-# 5. Run evaluation metrics
+### 5. Run evaluation metrics
+```bash
 python -m src.evaluate
+```
 
-# 6. Run CLI inference
+### 6. Run CLI inference
+```bash
 python -m src.predict "WINNER! Claim your free cash prize now!"
-
-# 7. Run test suite
+```
+### 7. Run test suite
+```bash
 python -m pytest
+```
+
+## ⚠️ Limitations & Failure Modes
+
+**Conservative Decision Threshold:* High precision with ~0.80 recall leaves subtle or non-keyword-dense spam messages unflagged in the inbox.
+
+**Lexical Bag-of-Words Limits:* `TfidfVectorizer` evaluates tokens independently; it cannot understand semantic context, word order or intensional character obfuscations.
+
+**Single Domain Distribution:* Trained strictly on SMS-style short messages; distribution shifts(long-form emails or technical forum posts) will degraded performance.
